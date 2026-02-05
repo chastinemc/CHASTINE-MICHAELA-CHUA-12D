@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Scent Atelier: Essence of Mood</title>
+    <!-- Import Font Elegan (Google Fonts) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. CSS VARIABLES & RESET (TEMA PASTEL & COZY) --- */
+        :root {
+            --bg-color: #FDFcf0; /* Cream background */
+            --card-bg: #FFFFFF;
+            --primary-gold: #D4AF37; /* Warna Emas untuk benar/aksen */
+            --soft-pink: #F8E1E7;
+            --soft-lavender: #E6E6FA;
+            --text-dark: #4A4A4A;
+            --text-light: #888888;
+            --error-red: #E57373;
+            --success-green: #81C784;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: radial-gradient(#E0E0E0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* --- 2. CONTAINER UTAMA --- */
+        .game-container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #eee;
+            min-height: 600px; /* Tinggi minimum agar layout stabil */
+        }
+
+        /* Header Area */
+        header {
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(to right, #fff0f5, #f3e5f5);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        /* Progress Bar */
+        .progress-track {
+            height: 6px;
+            background: #eee;
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gold);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* --- 3. AREA PERMAINAN --- */
+        .game-content {
+            padding: 25px;
+        }
+
+        /* Customer Bubble */
+        .customer-card {
+            background: var(--soft-lavender);
+            padding: 20px;
+            border-radius: 15px;
+            border-bottom-left-radius: 2px;
+            margin-bottom: 25px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .customer-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        .customer-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Ingredient Grid */
+        .mixing-section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            color: var(--primary-gold);
+            font-weight: bold;
+        }
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        /* Tombol Bahan */
+        .ingredient-btn {
+            background: white;
+            border: 2px solid #eee;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .ingredient-btn:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        .ingredient-btn.selected {
+            background: var(--soft-pink);
+            border-color: var(--primary-gold);
+            color: #8a4a5d;
+        }
+
+        .ingredient-btn.correct {
+            background: var(--success-green);
+            color: white;
+            border-color: var(--success-green);
+        }
+
+        .ingredient-btn.wrong {
+            background: var(--error-red);
+            color: white;
+            border-color: var(--error-red);
+            animation: shake 0.5s;
+        }
+
+        /* Mix Button */
+        .mix-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--text-dark);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        .mix-btn:hover {
+            background: var(--primary-gold);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .mix-btn.secondary {
+            background: white;
+            color: var(--text-dark);
+            border: 2px solid #eee;
+        }
+        .mix-btn.secondary:hover {
+            background: #f9f9f9;
+        }
+
+        /* --- 4. OVERLAYS (START, FEEDBACK, END) --- */
+        .screen-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .screen-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Feedback Specific */
+        #feedback-overlay {
+            background: rgba(255,255,255,0.95);
+        }
+
+        .big-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* End Screen Specific */
+        .rank-badge {
+            width: 100px;
+            height: 100px;
+            background: var(--soft-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 20px;
+            border: 4px solid var(--primary-gold);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Animations */
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        @keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        
+        <!-- HEADER -->
+        <header>
+            <h1>The Scent Atelier</h1>
+            <div class="stats-bar">
+                <span id="rank-display">Rank: Apprentice</span>
+                <span id="score-display">Satisfaction: 0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-bar"></div>
+            </div>
+        </header>
+
+        <!-- AREA MAIN (GAMEPLAY) -->
+        <div class="game-content" id="gameplay-area">
+            <!-- Customer -->
+            <div class="customer-card">
+                <span class="customer-label">Customer Request</span>
+                <p class="customer-text" id="customer-text">Loading...</p>
+            </div>
+
+            <!-- Base Notes -->
+            <div class="mixing-section">
+                <div class="section-title">1. Select Base Note (Dasar)</div>
+                <div class="ingredients-grid" id="base-options"></div>
+            </div>
+
+            <!-- Top Notes -->
+            <div class="mixing-section">
+                <div class="section-title">2. Select Top Note (Aroma Utama)</div>
+                <div class="ingredients-grid" id="top-options"></div>
+            </div>
+
+            <button class="mix-btn" id="mix-btn" onclick="checkAnswer()">Mix Scent</button>
+        </div>
+
+        <!-- 1. START SCREEN -->
+        <div class="screen-overlay active" id="start-screen">
+            <div class="big-icon">🌸</div>
+            <h1 style="font-size: 2rem; margin-bottom: 10px;">The Scent Atelier</h1>
+            <p style="color:#666; margin-bottom: 30px;">Become a master perfumer by mixing the right scents to heal your customers' moods.</p>
+            <button class="mix-btn" onclick="startGame()">Open Shop</button>
+        </div>
+
+        <!-- 2. FEEDBACK OVERLAY -->
+        <div class="screen-overlay" id="feedback-overlay">
+            <div class="big-icon" id="feedback-icon">✨</div>
+            <h2 id="feedback-title" style="margin-bottom: 10px; color: var(--primary-gold);">Perfect!</h2>
+            <p id="feedback-detail" style="margin-bottom: 30px; color: #555;">The aroma fits perfectly.</p>
+            <button class="mix-btn" onclick="nextLevel()">Next Order</button>
+        </div>
+
+        <!-- 3. END SCREEN (ENDING) -->
+        <div class="screen-overlay" id="end-screen">
+            <div class="rank-badge" id="final-badge">🏆</div>
+            <h2 style="color: var(--primary-gold); margin-bottom: 5px;">Shop Closed!</h2>
+            <p style="color: #888; margin-bottom: 20px;">All orders completed.</p>
+            
+            <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; width: 100%; margin-bottom: 20px;">
+                <p style="font-size: 0.9rem; text-transform: uppercase; color: #aaa;">Final Satisfaction</p>
+                <h1 id="final-score" style="font-size: 2.5rem; color: var(--text-dark);">100%</h1>
+                <p style="font-size: 0.9rem; text-transform: uppercase; color: #aaa; margin-top: 10px;">Your Rank</p>
+                <h3 id="final-rank" style="color: var(--primary-gold);">Master Perfumer</h3>
+            </div>
+
+            <button class="mix-btn" onclick="restartGame()">Open Shop Again</button>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- LOGIC GAME --- */
+
+        // Data Soal
+        const levels = [
+            {
+                text: "I feel very anxious and can't sleep. My mind is racing.",
+                correctBase: 'Vanilla', correctTop: 'Lavender',
+                msg: "Lavender and Vanilla create a soothing lullaby."
+            },
+            {
+                text: "I have a big exam tomorrow. I am tired but need to focus!",
+                correctBase: 'Mint', correctTop: 'Lemon',
+                msg: "Mint and Lemon wake up the brain cells!"
+            },
+            {
+                text: "Going on a romantic date. I want to smell sweet and elegant.",
+                correctBase: 'Sandalwood', correctTop: 'Rose',
+                msg: "Rose and Sandalwood are classic romance."
+            },
+            {
+                text: "It's so hot outside! I feel sticky and overheated.",
+                correctBase: 'Ocean Mist', correctTop: 'Cucumber',
+                msg: "Cool as a cucumber breeze!"
+            }
+        ];
+
+        const baseIngredients = ['Vanilla', 'Mint', 'Sandalwood', 'Ocean Mist'];
+        const topIngredients = ['Lavender', 'Lemon', 'Rose', 'Cucumber'];
+
+        let currentLevel = 0;
+        let score = 0;
+        // let maxScore = levels.length * 25; // 4 soal x 25 poin = 100
+        let selectedBase = null;
+        let selectedTop = null;
+
+        // Elements
+        const screens = {
+            start: document.getElementById('start-screen'),
+            feedback: document.getElementById('feedback-overlay'),
+            end: document.getElementById('end-screen')
+        };
+        const dom = {
+            customer: document.getElementById('customer-text'),
+            baseBox: document.getElementById('base-options'),
+            topBox: document.getElementById('top-options'),
+            progress: document.getElementById('progress-bar'),
+            score: document.getElementById('score-display'),
+            rank: document.getElementById('rank-display')
+        };
+
+        // --- Functions ---
+
+        function startGame() {
+            screens.start.classList.remove('active');
+            loadLevel();
+        }
+
+        function loadLevel() {
+            // Cek Ending
+            if (currentLevel >= levels.length) {
+                showEndScreen();
+                return;
+            }
+
+            // Reset UI
+            screens.feedback.classList.remove('active');
+            selectedBase = null;
+            selectedTop = null;
+            
+            // Render Soal
+            dom.customer.innerText = `"${levels[currentLevel].text}"`;
+            
+            // Render Tombol
+            renderButtons(dom.baseBox, baseIngredients, 'base');
+            renderButtons(dom.topBox, topIngredients, 'top');
+
+            // Update Progress
+            const pct = (currentLevel / levels.length) * 100;
+            dom.progress.style.width = `${pct}%`;
+        }
+
+        function renderButtons(container, list, type) {
+            container.innerHTML = '';
+            list.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'ingredient-btn';
+                btn.innerText = item;
+                btn.onclick = () => selectItem(btn, item, type, container);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectItem(btn, item, type, container) {
+            // Hapus seleksi lama
+            Array.from(container.children).forEach(b => b.classList.remove('selected'));
+            // Set seleksi baru
+            btn.classList.add('selected');
+            
+            if (type === 'base') selectedBase = item;
+            if (type === 'top') selectedTop = item;
+        }
+
+        function checkAnswer() {
+            if (!selectedBase || !selectedTop) {
+                alert("Please select BOTH ingredients!");
+                return;
+            }
+
+            const lvl = levels[currentLevel];
+            const isCorrect = (selectedBase === lvl.correctBase && selectedTop === lvl.correctTop);
+
+            // Highlight Buttons
+            highlightButtons(isCorrect, lvl);
+
+            // Delay for Feedback
+            setTimeout(() => {
+                showFeedback(isCorrect, lvl);
+            }, 800);
+        }
+
+        function highlightButtons(isCorrect, lvl) {
+            const allBtns = document.querySelectorAll('.ingredient-btn');
+            allBtns.forEach(btn => {
+                const txt = btn.innerText;
+                if (txt === lvl.correctBase || txt === lvl.correctTop) {
+                    btn.classList.add('correct');
+                } else if ((txt === selectedBase || txt === selectedTop) && !isCorrect) {
+                    btn.classList.add('wrong');
+                }
+            });
+        }
+
+        function showFeedback(isCorrect, lvl) {
+            screens.feedback.classList.add('active');
+            const title = document.getElementById('feedback-title');
+            const detail = document.getElementById('feedback-detail');
+            const icon = document.getElementById('feedback-icon');
+
+            if (isCorrect) {
+                score += 25;
+                title.innerText = "Perfect Blend!";
+                title.style.color = "var(--primary-gold)";
+                detail.innerText = lvl.msg;
+                icon.innerText = "✨";
+            } else {
+                title.innerText = "Scent Clash!";
+                title.style.color = "var(--error-red)";
+                detail.innerText = `Oops! The correct blend was ${lvl.correctBase} + ${lvl.correctTop}.`;
+                icon.innerText = "💨";
+            }
+            updateStats();
+        }
+
+        function updateStats() {
+            dom.score.innerText = `Satisfaction: ${score}%`;
+            
+            // Update Rank Real-time (SINKRON DENGAN ENDING)
+            if (score >= 100) dom.rank.innerText = "Rank: Legendary";
+            else if (score >= 75) dom.rank.innerText = "Rank: Master";
+            else if (score >= 25) dom.rank.innerText = "Rank: Artisan"; // Dulu 50, sekarang 25 supaya mudah
+            else dom.rank.innerText = "Rank: Apprentice";
+        }
+
+        function nextLevel() {
+            currentLevel++;
+            loadLevel();
+        }
+
+        function showEndScreen() {
+            screens.feedback.classList.remove('active');
+            screens.end.classList.add('active');
+            dom.progress.style.width = '100%';
+
+            document.getElementById('final-score').innerText = score + "%";
+            
+            const badge = document.getElementById('final-badge');
+            const rankTitle = document.getElementById('final-rank');
+
+            // LOGIKA ENDING (SINKRON DENGAN HEADER)
+            if (score === 100) {
+                badge.innerText = "👑";
+                rankTitle.innerText = "Legendary Perfumer";
+            } else if (score >= 75) {
+                badge.innerText = "🏆";
+                rankTitle.innerText = "Master Perfumer";
+            } else if (score >= 25) { // DISINI PERUBAHANNYA (Dari 50 jadi 25)
+                badge.innerText = "⭐";
+                rankTitle.innerText = "Artisan";
+            } else {
+                badge.innerText = "🌱";
+                rankTitle.innerText = "Apprentice";
+            }
+        }
+
+        function restartGame() {
+            // Reset Variable
+            currentLevel = 0;
+            score = 0;
+            
+            // Reset UI Screens
+            screens.end.classList.remove('active');
+            screens.start.classList.add('active'); // Kembali ke layar awal
+            
+            // Reset Stats Display
+            updateStats();
+            dom.progress.style.width = '0%';
+        }
+
+    </script>
+</body>
+</html>
+
+
